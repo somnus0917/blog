@@ -4,8 +4,9 @@ date: 2026-09-02T08:00:20Z
 lastmod: 2026-09-02T08:26:22Z
 draft: false
 slug: "yan-1xuan-ke-ji-hua"
+hiddenInHomeList: true
 categories:
-  - "博客"
+  - "归档"
 ---
 
 ## 秋季最终选课单

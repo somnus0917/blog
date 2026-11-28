@@ -1,0 +1,22 @@
+.post-content img {
+    border-radius: 6px;
+    margin: 1.2rem auto;
+}
+
+pre, code {
+    font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.post-content table {
+    width: auto !important;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+[data-theme="dark"] .post-content table,
+[data-theme="dark"] .post-content th,
+[data-theme="dark"] .post-content td {
+    border-color: var(--border) !important;
+    color: var(--content) !important;
+    -webkit-text-stroke: 0 !important;
+}

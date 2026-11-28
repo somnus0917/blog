@@ -3,8 +3,9 @@ title: "理财方案"
 date: 2026-09-16T09:05:42Z
 draft: false
 slug: "li-cai-fang-an"
+hiddenInHomeList: true
 categories:
-  - "博客"
+  - "归档"
 ---
 
 **你的整体思路可以定为：先保障生活和备用金，再为旅游存钱，最后把长期不用的钱分成短债和股票指数基金。用不同产品区分用途，不需要每天记账。**

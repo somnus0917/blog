@@ -4,8 +4,9 @@ date: 2026-09-17T06:31:37Z
 lastmod: 2026-09-17T07:07:41Z
 draft: false
 slug: "cai-gou-qing-dan"
+hiddenInHomeList: true
 categories:
-  - "博客"
+  - "归档"
 ---
 
 ## 仪器列表--陈磊2026E8013282001
