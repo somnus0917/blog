@@ -1,0 +1,124 @@
+baseURL: "https://blog.saulchen.com/"
+locale: "zh-cn"
+defaultContentLanguage: "zh"
+hasCJKLanguage: true
+title: "Somnus的博客"
+theme: ["PaperMod"]
+
+pagination:
+  pagerSize: 10
+
+enableRobotsTXT: true
+enableEmoji: true
+
+permalinks:
+  posts: "/:slug/"
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+markup:
+  highlight:
+    noClasses: false
+    lineNos: false
+  goldmark:
+    renderer:
+      unsafe: true
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - ["\\[", "\\]"]
+            - ["$$", "$$"]
+          inline:
+            - ["\\(", "\\)"]
+            - ["$", "$"]
+
+params:
+  env: production
+  title: "Somnus的博客"
+  description: "Somnus 的个人博客，记录学习、项目、实验和日常。"
+  author: "Somnus"
+  defaultTheme: auto
+  disableThemeToggle: false
+
+  mainSections:
+    - posts
+
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  UseHugoToc: true
+  ShowToc: true
+  TocOpen: false
+  math: true
+
+  assets:
+    favicon: "/img/SSicon.png"
+    favicon16x16: "/img/SSicon.png"
+    favicon32x32: "/img/SSicon.png"
+    apple_touch_icon: "/img/SSicon.png"
+
+  homeInfoParams:
+    Title: "Somnus的博客"
+    Content: "记录学习、项目、实验和日常。偏爱把折腾过的东西写下来。"
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/somnus0917"
+    - name: email
+      url: "mailto:mailmeblog@somnus.wiki"
+    - name: rss
+      url: "/index.xml"
+
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys:
+      - title
+      - permalink
+      - summary
+      - content
+
+menu:
+  main:
+    - identifier: archives
+      name: "归档"
+      url: /archives/
+      weight: 10
+    - identifier: categories
+      name: "分类"
+      url: /categories/
+      weight: 20
+    - identifier: tags
+      name: "标签"
+      url: /tags/
+      weight: 30
+    - identifier: you-lian
+      name: "友链"
+      url: /you-lian/
+      weight: 40
+    - identifier: latex
+      name: "公式"
+      url: /latex/
+      weight: 50
+    - identifier: search
+      name: "搜索"
+      url: /search/
+      weight: 60
+    - identifier: homepage
+      name: "主页"
+      url: "https://saulchen.com"
+      weight: 70
