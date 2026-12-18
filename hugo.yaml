@@ -76,7 +76,7 @@ params:
     - name: github
       url: "https://github.com/somnus0917"
     - name: email
-      url: "mailto:mailmeblog@somnus.wiki"
+      url: "mailto:mailmeblog@saulchen.com"
     - name: rss
       url: "/index.xml"
 
