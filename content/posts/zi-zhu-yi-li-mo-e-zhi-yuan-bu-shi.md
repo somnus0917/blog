@@ -163,7 +163,7 @@ A3：每个token的Q和K求得的相似度，也就是这个token在全文中的
 
 Q4：self-attention 相比 RNN/CNN，核心优势和代价分别是什么？
 
-A4：参见[Self-Attention、RNN、CNN 核心对比](https://affine.somnus.top/workspace/09e2838e-0333-4d5c-80d5-bcae278e8e50/BPPtOP8gag7NYk-SFtleQ)
+A4：（待补充对比笔记）
 
 Q5:causal self-attention 和普通 self-attention 差在哪里？ A5:causal self-attention 没有学到
 

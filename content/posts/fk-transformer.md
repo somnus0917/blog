@@ -35,7 +35,7 @@ transformer是在这篇[attention is all you need](https://arxiv.org/abs/1706.03
 
 ![Encoder 示意图](https://somnusblog.oss-cn-shanghai.aliyuncs.com/images/%E6%88%AA%E5%B1%8F2026-05-08%2011.32.35.png)
 
-可以看到encoder是有N个`multi-head attention`+`add&norm`+`feed forward`+`add&norm` 组成的。`multi-head attention`是多头注意力机制，在这个文章中有详细介绍。[self-attention](https://affine.somnus.top/workspace/09e2838e-0333-4d5c-80d5-bcae278e8e50/qQsakBqRrL2JR41Rk7p2h)，`add&norm`是两个步骤，add是指把源数据和经过运算输出的数据叠加起来，norm则是对其进行归一化操作。公式如下：
+可以看到encoder是有N个`multi-head attention`+`add&norm`+`feed forward`+`add&norm` 组成的。`multi-head attention`是多头注意力机制，在这个文章中有详细介绍。[self-attention](/zi-zhu-yi-li-mo-e-zhi-yuan-bu-shi/)，`add&norm`是两个步骤，add是指把源数据和经过运算输出的数据叠加起来，norm则是对其进行归一化操作。公式如下：
 
 $$ LayerNormalization(X+Multi-Head Attention(X)) $$
 
@@ -53,7 +53,7 @@ $$ max(0,XW_1+b_1)X+b_2 $$
 
 可以看出来decoder相对于encoder是要复杂一点的，除了一个N次处理循环block以外，最后还有线形变换和softmax处理。
 
-在循环处理的block中也有不同，我们可以看到第一个多头注意力增加了一个masked，表明这个注意力机制有一个掩码矩阵。为什么要有掩码矩阵可以看self- attention这篇文章[self-attention](https://affine.somnus.top/workspace/09e2838e-0333-4d5c-80d5-bcae278e8e50/qQsakBqRrL2JR41Rk7p2h)。上图中的第二个多头注意力机制是cross-attention，是指decoder层用来看encoder输出的注意力层。对于decoder-only是没有这个cross-attention的。
+在循环处理的block中也有不同，我们可以看到第一个多头注意力增加了一个masked，表明这个注意力机制有一个掩码矩阵。为什么要有掩码矩阵可以看self- attention这篇文章[self-attention](/zi-zhu-yi-li-mo-e-zhi-yuan-bu-shi/)。上图中的第二个多头注意力机制是cross-attention，是指decoder层用来看encoder输出的注意力层。对于decoder-only是没有这个cross-attention的。
 
 最后还有一个softmax，根据前面的知识，在self-attention的模块中是存在softmax，而这两个softmax很明显负责的功能是不一样的。其中self-atttention中的softmax是用来告诉当前的位置应该关注哪些位置，而这里的softmax是表明下一个token应该表示词表里的哪个词。
 

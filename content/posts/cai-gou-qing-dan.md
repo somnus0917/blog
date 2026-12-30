@@ -2,7 +2,7 @@
 title: "采购清单"
 date: 2026-09-17T06:31:37Z
 lastmod: 2026-09-17T07:07:41Z
-draft: false
+draft: true
 slug: "cai-gou-qing-dan"
 hiddenInHomeList: true
 categories:

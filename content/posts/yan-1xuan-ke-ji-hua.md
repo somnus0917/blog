@@ -2,7 +2,7 @@
 title: "研一选课计划"
 date: 2026-09-02T08:00:20Z
 lastmod: 2026-09-02T08:26:22Z
-draft: false
+draft: true
 slug: "yan-1xuan-ke-ji-hua"
 hiddenInHomeList: true
 categories:

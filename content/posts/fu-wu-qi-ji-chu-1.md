@@ -4,7 +4,7 @@ date: 2026-04-21T15:52:52Z
 lastmod: 2026-07-21T07:57:13Z
 draft: false
 slug: "fu-wu-qi-ji-chu-1"
-description: "我在没有这个台式机之前只有一个带集显的笔记本，所以之前的训练任务只能通过租服务器来训练，不可避免的去学一下操作远程服务器的指令。避免每次都要google或者问ai，于是写成这篇博客。 感觉这样的操作就像现在很火的一个词:skill 😄，总结成经验方便以后调用。 ssh连接 首先是连接 ssh -p 44012 root@connect.bjb2.seetacloud.com 然后输入yes，再输入密码。 这个很简单，也没有什么好说的。 从远程服务器复制 scp指令 这个是最常"
+description: "我在没有这个台式机之前只有一个带集显的笔记本，所以之前的训练任务只能通过租服务器来训练，不可避免的去学一下操作远程服务器的指令。避免每次都要google或者问ai，于是写成这篇博客。 感觉这样的操作就像现在很火的一个词:skill 😄，总结成经验方便以后调用。 ssh连接 首先是连接 ssh -p <端口> root@<服务器地址> 然后输入yes，再输入密码。 这个很简单，也没有什么好说的。 从远程服务器复制 scp指令 这个是最常"
 categories:
   - "博客"
 tags:
@@ -20,7 +20,7 @@ tags:
 首先是连接
 
 ```
-ssh -p 44012 root@connect.bjb2.seetacloud.com
+ssh -p <端口> root@<服务器地址>
 ```
 
 然后输入yes，再输入密码。 这个很简单，也没有什么好说的。
@@ -38,7 +38,7 @@ scp -P 8888 用户名@服务器IP:远程文件绝对路径 本地保存路径
 同样对于上面那个服务器地址。想要复制他的文件或者文件夹就执行
 
 ```
-scp -P 44012 -r root@connect.bjb2.seetacloud.com:/root/autodl-fs/middlebury ~/work/bishe/
+scp -P <端口> -r root@<服务器地址>:/root/autodl-fs/middlebury ~/work/bishe/
 ```
 
 对于一个文件夹，需要加上`-r`。 但是这个指令的优点也是唯一的优点就是用法简单；缺点很多：不支持断点续传，不支持效率低。

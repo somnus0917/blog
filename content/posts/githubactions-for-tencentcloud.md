@@ -11,7 +11,7 @@ cover:
   hiddenInSingle: false
 ---
 
-> 最近在公司实习的期间，在我的腾讯云轻量服务器上跑着的一个[项目](https://github.com/somnus0917/luopanhacker)，然后我算真正意义的完整尝试了 CICD 的流程，感觉非常震撼，好用，同样也遇到了今天的问题
+> 最近在我的腾讯云轻量服务器上跑着一个自动化项目，算真正意义上完整尝试了 CI/CD 的流程，感觉非常震撼、好用，同样也遇到了今天的问题
 
 ## 前情提要
 
@@ -26,7 +26,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: luopan-production
+  group: app-production
   cancel-in-progress: false
 
 permissions:
@@ -83,14 +83,14 @@ jobs:
       - name: Validate Docker Compose production mounts
         run: |
           docker compose config >/dev/null
-          LUOPAN_DATA_DIR=/srv/luopan-data docker compose config | \
-            grep -q '/srv/luopan-data/state'
+          APP_DATA_DIR=/srv/app-data docker compose config | \
+            grep -q '/srv/app-data/state'
           grep -q '^STORAGE_SYNC_AFTER_SCRAPE=true$' docker/crontab
           grep -q 'STORAGE_SYNC_AFTER_SCRAPE:-true' docker/cron_scrape.sh
           for runtime_dir in config logs output session state; do
             grep -q -- "--exclude='${runtime_dir}/'" ops/deploy.sh
           done
-          grep -q -- '--alias douyin-compass-collector' ops/deploy.sh
+          grep -q -- '--alias data-collector' ops/deploy.sh
 
   deploy:
     needs: ci
@@ -98,8 +98,8 @@ jobs:
     steps:
       - name: Configure restricted deployment key
         env:
-          DEPLOY_KEY: ${{ secrets.LUOPAN_DEPLOY_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.LUOPAN_DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_KEY: ${{ secrets.APP_DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.APP_DEPLOY_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
@@ -108,8 +108,8 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
       - name: Deploy committed main branch
         env:
-          DEPLOY_HOST: ${{ secrets.LUOPAN_DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.LUOPAN_DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.APP_DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.APP_DEPLOY_USER }}
         run: |
           ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes -o StrictHostKeyChecking=yes \
             -o ServerAliveInterval=30 -o ServerAliveCountMax=20 \
@@ -126,8 +126,8 @@ jobs:
     steps:
       - name: Configure restricted deployment key
         env:
-          DEPLOY_KEY: ${{ secrets.LUOPAN_DEPLOY_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.LUOPAN_DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_KEY: ${{ secrets.APP_DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.APP_DEPLOY_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
@@ -136,8 +136,8 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
       - name: Deploy committed main branch
         env:
-          DEPLOY_HOST: ${{ secrets.LUOPAN_DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.LUOPAN_DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.APP_DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.APP_DEPLOY_USER }}
         run: |
           ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes -o StrictHostKeyChecking=yes \
             -o ServerAliveInterval=30 -o ServerAliveCountMax=20 \
@@ -220,7 +220,7 @@ ssh-keygen \
 
 ```bash
 sudo usermod -aG docker user-name
-sudo chown -R username /home/ubuntu/luopan-app
+sudo chown -R username /home/ubuntu/my-app
 ```
 
 但是这样的话权限就会有点过于大了，因为 docker 本身就是一个很容易越权的服务。
@@ -240,12 +240,12 @@ deploy.sh默认会有接受 SHA 和不接受 SHA 的两种情况，在有 SHA �
 我们可以通过这样的命令来赋予权限（必须带 SHA）：
 
 ```bash
-sudo tee /usr/local/sbin/luopan-ssh-gateway >/dev/null <<'EOF'
+sudo tee /usr/local/sbin/app-ssh-gateway >/dev/null <<'EOF'
 #!/usr/bin/env bash
 
 set -Eeuo pipefail
 
-readonly DEPLOY_SCRIPT="/home/ubuntu/luopan-app/ops/deploy.sh"
+readonly DEPLOY_SCRIPT="/home/ubuntu/my-app/ops/deploy.sh"
 readonly RECEIVED_COMMAND="${SSH_ORIGINAL_COMMAND:-}"
 
 if [[ "${RECEIVED_COMMAND}" =~ ^deploy\ ([0-9a-f]{40})$ ]]; then
@@ -258,11 +258,11 @@ echo '  deploy <40-character lowercase Git SHA>' >&2
 exit 126
 EOF
 
-sudo chown root:root /usr/local/sbin/luopan-ssh-gateway
-sudo chmod 755 /usr/local/sbin/luopan-ssh-gateway
+sudo chown root:root /usr/local/sbin/app-ssh-gateway
+sudo chmod 755 /usr/local/sbin/app-ssh-gateway
 ```
 
-这段代码的意思是在`/usr/local/sbin` 文件夹下创建luopan-ssh-gateway这样的网关脚本
+这段代码的意思是在`/usr/local/sbin` 文件夹下创建app-ssh-gateway这样的网关脚本
 
 ```
 set -Eeuo pipefail
@@ -271,7 +271,7 @@ set -Eeuo pipefail
 这句表明使用严格模式，有任何错误都会尽快退出。
 
 ```bash
-readonly DEPLOY_SCRIPT="/home/ubuntu/luopan-app/ops/deploy.sh"
+readonly DEPLOY_SCRIPT="/home/ubuntu/my-app/ops/deploy.sh"
 readonly RECEIVED_COMMAND="${SSH_ORIGINAL_COMMAND:-}"
 ```
 
@@ -287,7 +287,7 @@ readonly RECEIVED_COMMAND="${SSH_ORIGINAL_COMMAND:-}"
 比如有人尝试直接打开交互式 Shell：
 
 ```
-ssh luopan-deploy@服务器
+ssh app-deploy@服务器
 ```
 
 此时没有提交具体命令，`RECEIVED_COMMAND` 就会是空字符串，随后被拒绝。
@@ -309,8 +309,8 @@ echo '  deploy <40-character lowercase Git SHA>' >&2
 最后这两句就是拒绝非法指令。
 
 ```bash
-sudo chown root:root /usr/local/sbin/luopan-ssh-gateway
-sudo chmod 755 /usr/local/sbin/luopan-ssh-gateway
+sudo chown root:root /usr/local/sbin/app-ssh-gateway
+sudo chmod 755 /usr/local/sbin/app-ssh-gateway
 ```
 
 这两句大致是一个意思，就是让普通用户有权读取这个脚本，但是没权利修改。避免被用户不小心改掉。
@@ -320,23 +320,23 @@ sudo chmod 755 /usr/local/sbin/luopan-ssh-gateway
 上面提到的最后一步就是`sudo -n -u ubuntu – "${DEPLOY_SCRIPT}" "${DEPLOY_SHA}`，而默认一个用户是**无权**以另一个用户的身份来执行任务的。
 
 ```
-sudo visudo -f /etc/sudoers.d/luopan-deploy
+sudo visudo -f /etc/sudoers.d/app-deploy
 ```
 
 写入以下内容：
 
 ```
-Cmnd_Alias LUOPAN_DEPLOY_COMMANDS = /home/ubuntu/luopan-app/ops/deploy.sh, /home/ubuntu/luopan-app/ops/deploy.sh *
+Cmnd_Alias APP_DEPLOY_COMMANDS = /home/ubuntu/my-app/ops/deploy.sh, /home/ubuntu/my-app/ops/deploy.sh *
 
-luopan-deploy ALL=(ubuntu) NOPASSWD: LUOPAN_DEPLOY_COMMANDS
+app-deploy ALL=(ubuntu) NOPASSWD: APP_DEPLOY_COMMANDS
 ```
 
 赋权
 
 ```
-sudo visudo -cf /etc/sudoers.d/luopan-deploy
-sudo chmod 440 /etc/sudoers.d/luopan-deploy
-sudo -l -U luopan-deploy
+sudo visudo -cf /etc/sudoers.d/app-deploy
+sudo chmod 440 /etc/sudoers.d/app-deploy
+sudo -l -U app-deploy
 ```
 
 ### 服务器authorized_keys添加。
@@ -347,9 +347,9 @@ sudo -l -U luopan-deploy
 sudo install \
   -d \
   -m 700 \
-  -o luopan-deploy \
-  -g luopan-deploy \
-  /home/luopan-deploy/.ssh
+  -o app-deploy \
+  -g app-deploy \
+  /home/app-deploy/.ssh
 ```
 
 700权限就是`rwx------` ，也就是只有当前用户有权限。`-o`和`-g`就是设定所有者和所属组，后面都是跟用户名。
@@ -357,47 +357,47 @@ sudo install \
 最后得到的是这个：
 
 ```
-drwx------ 2 luopan-deploy luopan-deploy ... /home/luopan-deploy/.ssh
+drwx------ 2 app-deploy app-deploy ... /home/app-deploy/.ssh
 ```
 
 #### 生成受限制的`authorized_keys`
 
 ```
 {
-  printf 'restrict,command="/usr/local/sbin/luopan-ssh-gateway" '
-  cat /tmp/luopan_github_actions.pub
-} | sudo tee /home/luopan-deploy/.ssh/authorized_keys >/dev/null
+  printf 'restrict,command="/usr/local/sbin/app-ssh-gateway" '
+  cat /tmp/app_github_actions.pub
+} | sudo tee /home/app-deploy/.ssh/authorized_keys >/dev/null
 ```
 
 这一段会创建以下文件
 
 ```
-/home/luopan-deploy/.ssh/authorized_keys
+/home/app-deploy/.ssh/authorized_keys
 ```
 
 文件内容是：
 
 ```
-restrict,command="/usr/local/sbin/luopan-ssh-gateway" ssh-ed25519 AAAA-----------------AAAA... github-actions-luopanhacker
+restrict,command="/usr/local/sbin/app-ssh-gateway" ssh-ed25519 AAAA-----------------AAAA... github-actions-deploy
 ```
 
-这里表明让用户登录之后，强制运行`luopan-ssh-gateway`。
+这里表明让用户登录之后，强制运行`app-ssh-gateway`。
 
 #### 添加权限
 
 ```
-sudo chown -R luopan-deploy:luopan-deploy /home/luopan-deploy/.ssh
-sudo chmod 700 /home/luopan-deploy/.ssh
-sudo chmod 600 /home/luopan-deploy/.ssh/authorized_keys
+sudo chown -R app-deploy:app-deploy /home/app-deploy/.ssh
+sudo chmod 700 /home/app-deploy/.ssh
+sudo chmod 600 /home/app-deploy/.ssh/authorized_keys
 ```
 
 ### 本地连接测试
 
 ```
 ssh \
-  -i ~/.ssh/luopan_github_actions \
+  -i ~/.ssh/app_github_actions \
   -o IdentitiesOnly=yes \
-  luopan-deploy@服务器IP \
+  app-deploy@服务器IP \
   "whoami"
 ```
 

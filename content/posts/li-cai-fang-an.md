@@ -1,7 +1,7 @@
 ---
 title: "理财方案"
 date: 2026-09-16T09:05:42Z
-draft: false
+draft: true
 slug: "li-cai-fang-an"
 hiddenInHomeList: true
 categories:

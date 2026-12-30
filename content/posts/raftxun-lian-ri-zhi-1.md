@@ -45,7 +45,7 @@ RAFT-stereo是基于RAFT的扩展。RAFT即Recurrent All-Pairs Field Transforms�
 
 ## 模型改进改动
 
-对于模型改变,我只是根据chatgpt给的提示作了一些修改，代码全部上传到我自己fork的[github](https://github.com/somnus4214/RAFT-Stereo)上，
+对于模型改变,我只是根据chatgpt给的提示作了一些修改，代码全部上传到我自己fork的[github](https://github.com/somnus0917/RAFT-Stereo)上，
 
 ### refinement
 

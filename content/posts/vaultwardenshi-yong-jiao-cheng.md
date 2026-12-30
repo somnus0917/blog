@@ -55,8 +55,8 @@ docker pull docker.1ms.run/library/caddy:2
 首先创建文件夹
 
 ```
-mkdir -p /home/somnus/vaultwarden
-cd /home/somnus/vaultwarden
+mkdir -p /home/<user>/vaultwarden
+cd /home/<user>/vaultwarden
 ```
 
 接着就是创建Caddyfile，他是用来全自动申请和续签Let’s Encrypt 的 HTTPS 证书，完全不需要手动配置。

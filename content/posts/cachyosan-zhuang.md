@@ -4,7 +4,7 @@ date: 2026-04-20T08:47:51Z
 lastmod: 2026-07-21T07:57:13Z
 draft: false
 slug: "cachyosan-zhuang"
-description: "前言： 刚刚入职一周左右，我现在也算在玄武 安定下来 了，于是我便让我家里人把我寒假组装的台式机从老家寄过来，然后我还买了一块 1TB 的固态硬盘 💾，专门用于台式机的 Linux 系统。 最近这段时间，Linux 系统也是经历了 频繁更换 😅 -> ubuntu -> archlinux -> fedora -> cachyos 。最终决定 长期使用 的就是 CachyOS 🎉。 简要介绍 🌟 CachyOS 是由 CDN77 和 CLOUDFLARE 赞助的、基于 Arc"
+description: "前言： 最近刚换了新环境，我现在也算 安定下来 了，于是我便让我家里人把我寒假组装的台式机从老家寄过来，然后我还买了一块 1TB 的固态硬盘 💾，专门用于台式机的 Linux 系统。 最近这段时间，Linux 系统也是经历了 频繁更换 😅 -> ubuntu -> archlinux -> fedora -> cachyos 。最终决定 长期使用 的就是 CachyOS 🎉。 简要介绍 🌟 CachyOS 是由 CDN77 和 CLOUDFLARE 赞助的、基于 Arc"
 categories:
   - "博客"
 tags:
@@ -14,7 +14,7 @@ tags:
   - "grub"
 ---
 
-> 前言： 刚刚入职一周左右，我现在也算在玄武**安定下来**了，于是我便让我家里人把我寒假组装的台式机从老家寄过来，然后我还买了一块 **1TB 的固态硬盘** 💾，专门用于台式机的 Linux 系统。 最近这段时间，Linux 系统也是经历了*频繁更换* 😅 -> `ubuntu` -> `archlinux` -> `fedora` -> `cachyos`。最终决定**长期使用**的就是 `CachyOS` 🎉。
+> 前言： 最近刚换了新环境，我现在也算**安定下来**了，于是我便让我家里人把我寒假组装的台式机从老家寄过来，然后我还买了一块 **1TB 的固态硬盘** 💾，专门用于台式机的 Linux 系统。 最近这段时间，Linux 系统也是经历了*频繁更换* 😅 -> `ubuntu` -> `archlinux` -> `fedora` -> `cachyos`。最终决定**长期使用**的就是 `CachyOS` 🎉。
 
 ## 简要介绍 🌟
 
